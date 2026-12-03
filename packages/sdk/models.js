@@ -1,1 +1,1 @@
-module.exports = require('./dist/cjs/models/models');
+export * from './dist/esm/base/models/models';
