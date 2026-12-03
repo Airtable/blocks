@@ -11,8 +11,9 @@ cd "$work_dir"
 cat - > tsconfig.json <<'EOF'
 {
     "compilerOptions": {
-        "module": "commonjs",
-        "target": "es2018",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "target": "es2019",
         "allowSyntheticDefaultImports": true
     },
     "include": ["source.ts"]
@@ -23,15 +24,15 @@ cat - > package.json <<EOF
 {
     "dependencies": {
         "@airtable/blocks": "$package_file_path",
-        "typescript": "^4.9.5"
+        "typescript": "^5.4.5"
     }
 }
 EOF
 
 cat - > source.ts <<'EOF'
-import * as sdk from '@airtable/blocks';
-import * as ui from '@airtable/blocks/ui';
-import {Box} from '@airtable/blocks/unstable_standalone_ui';
+import * as sdk from '@airtable/blocks/base';
+import * as ui from '@airtable/blocks/base/ui';
+import {colorUtils} from '@airtable/blocks/base/unstable_standalone_ui';
 console.log(sdk);
 EOF
 
