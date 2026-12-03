@@ -857,6 +857,17 @@ export enum FieldType {
      * }
      * ```
      *
+     * **Lookups of select fields**
+     *
+     * For backwards compatibility, when the looked-up field is a `SINGLE_SELECT` or
+     * `MULTIPLE_SELECTS` field, extensions see the lookup's `result.type` as
+     * `SINGLE_LINE_TEXT` (without select options like `choices`), and the looked-up
+     * cell values as plain strings containing the choice names rather than choice
+     * objects. This differs from Airtable's Web API, which reports the actual select
+     * field type for the same lookup field. To read the true configuration of the
+     * looked-up field (including its `choices`), use `fieldIdInLinkedTable` to get
+     * that field from the table linked to by `recordLinkFieldId`.
+     *
      * **Field options write format**
      *
      * Creating or updating `MULTIPLE_LOOKUP_VALUES` fields is not supported.
@@ -1945,16 +1956,20 @@ interface AiTextFieldConfig {
 /**
  * A type for use with Field objects to make type narrowing FieldOptions easier.
  *
+ * Note that a lookup of a `SINGLE_SELECT` or `MULTIPLE_SELECTS` field reports its
+ * `result.type` as `SINGLE_LINE_TEXT` for backwards compatibility — see
+ * `FieldType.MULTIPLE_LOOKUP_VALUES`.
+ *
  * @example
  * const fieldConfig = field.config;
- * if (fieldConfig.type === FieldType.SINGLE_SELECT) {
- *     return fieldConfig.options.choices;
+ * if (fieldConfig.type === FieldType.NUMBER) {
+ *     return fieldConfig.options.precision;
  * } else if (fieldConfig.type === FieldType.MULTIPLE_LOOKUP_VALUES && fieldConfig.options.isValid) {
- *     if (fieldConfig.options.result.type === FieldType.SINGLE_SELECT) {
- *         return fieldConfig.options.result.options.choices;
+ *     if (fieldConfig.options.result.type === FieldType.NUMBER) {
+ *         return fieldConfig.options.result.options.precision;
  *     }
  * }
- * return DEFAULT_CHOICES;
+ * return DEFAULT_PRECISION;
  */
 export type FieldConfig =
     | OptionlessFieldConfig
