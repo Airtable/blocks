@@ -13,11 +13,7 @@ commit that affects the code in a way that consumers might care about should inc
 
 No changes.
 
-## [2.0.0](https://github.com/airtable/blocks/compare/@airtable/blocks@2.0.0-beta.0...@airtable/blocks@2.0.0) - 2026-12-03
-
-No changes.
-
-## [2.0.0-beta.0](https://github.com/airtable/blocks/compare/@airtable/blocks@1.19.0...@airtable/blocks@2.0.0-beta.0) - 2026-12-03
+## [2.0.0](https://github.com/airtable/blocks/compare/@airtable/blocks@1.19.0...@airtable/blocks@2.0.0) - 2026-12-03
 
 - Add support for interface extensions. `@airtable/blocks` now supports building extensions for both
   the data-layer and interfaces.
