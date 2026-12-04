@@ -15,7 +15,11 @@ export type {
     DefineCustomPropertyFunction,
     DefineCustomPropertyOptions,
 } from './use_define_custom_properties';
+export {unstable_usePreloadedRecords} from './use_preloaded_records';
+export type {PreloadedRecords} from './use_preloaded_records';
 export {useRecords} from './use_records';
+export {unstable_useRecordsWithPreloadedPreview} from './use_records_with_preloaded_preview';
+export type {RecordsWithPreloadedPreview} from './use_records_with_preloaded_preview';
 export {useSearchParams} from './use_search_params';
 export {useRunInfo} from './use_run_info';
 export {useSession} from './use_session';

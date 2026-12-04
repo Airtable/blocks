@@ -213,6 +213,14 @@ export abstract class AbstractMockAirtableInterface
 
     triggerGlobalConfigUpdates() {}
 
+    async loadDynamicQueryAsync(_args: {
+        key: string;
+        tableId: string;
+        fieldIds: ReadonlyArray<string>;
+        recordIds: ReadonlyArray<string> | null;
+    }): Promise<void> {}
+    unloadDynamicQuery(_args: {key: string}): void {}
+
     abstract expandRecord(tableId: string, recordId: string): void;
     abstract openCommentsPanel(tableId: string, recordId: string): void;
     abstract openRevisionHistory(tableId: string, recordId: string): void;

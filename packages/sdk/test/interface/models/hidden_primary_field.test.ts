@@ -87,6 +87,24 @@ describe('when the primary field is hidden from the extension', () => {
     it('field.isPrimaryField is false for the fields the extension did receive', () => {
         expect(table.getFieldById('fld1stLinked').isPrimaryField).toBe(false);
     });
+
+    it('selectRecords does not ask the host for the primary field', () => {
+        const queryResult = table.selectRecords({fields: ['fld1stLinked']});
+
+        expect(queryResult.__poolKey).toBe(
+            JSON.stringify(['table', 'tblFirst', ['fld1stLinked'], null]),
+        );
+    });
+
+    it('selectLinkedRecordsFromCell does not ask the host for the linked primary field', () => {
+        const queryResult = record.selectLinkedRecordsFromCell(table.getFieldById('fld1stLinked'), {
+            fields: ['fld2ndSecondary'],
+        });
+
+        expect(queryResult.__poolKey).toBe(
+            JSON.stringify(['linked', 'recA', 'fld1stLinked', ['fld2ndSecondary']]),
+        );
+    });
 });
 
 describe('when the primary field is visible to the extension', () => {
