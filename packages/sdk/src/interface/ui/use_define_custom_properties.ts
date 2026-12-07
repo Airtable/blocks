@@ -65,11 +65,7 @@ export type DefineCustomPropertyOptions = {key: string; label: string} & (
 );
 
 /**
- * The options for one property type. Hidden from the docs, but not `@internal`: it appears in
- * DefineCustomPropertyFunction's public signatures, and `--stripInternal` would drop it from the
- * emitted .d.ts.
- *
- * @hidden
+ * The options for one property type.
  */
 type DefineCustomPropertyOptionsOfType<TypeT extends DefineCustomPropertyOptions['type']> = Extract<
     DefineCustomPropertyOptions,
